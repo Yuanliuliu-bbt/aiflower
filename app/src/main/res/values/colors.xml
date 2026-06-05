@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 墨染青绿 · 色彩体系 -->
+    <color name="surface">#F5F0E8</color>        <!-- 宣纸白 · 页面背景 -->
+    <color name="surface_card">#FFFFFF</color>    <!-- 卡片背景 -->
+    <color name="primary">#6B8B6B</color>         <!-- 青绿 · 主色调 -->
+    <color name="primary_dark">#4A6B4A</color>    <!-- 深青绿 · 标题栏 -->
+    <color name="accent">#C8795C</color>          <!-- 赭石红 · 印章点缀 -->
+    <color name="text_primary">#3B2F2F</color>    <!-- 墨色 · 主文字 -->
+    <color name="text_secondary">#8B7B7B</color>  <!-- 暖灰 · 辅助文字 -->
+    <color name="text_on_primary">#F5F0E8</color> <!-- 深底浅字 -->
+    <color name="divider">#D4C8B0</color>         <!-- 暖黄灰 · 分割线 -->
+    <color name="gold">#D4A574</color>            <!-- 金 · 光晕点缀 -->
+
+    <!-- 基础色 -->
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>

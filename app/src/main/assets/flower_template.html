@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>花语诗韵</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: "STKaiti","KaiTi","楷体",serif;
+    background: transparent;
+    color: #4A3728;
+    padding: 8px 12px 16px;
+    line-height: 1.8;
+    overflow: visible;
+}
+body::-webkit-scrollbar { width: 3px; }
+body::-webkit-scrollbar-thumb { background: #D4C5B2; border-radius: 3px; }
+.header {
+    text-align: center;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #D4C5B2;
+    margin-bottom: 12px;
+}
+.header h1 {
+    font-size: 20px;
+    color: #6B4C3B;
+    font-weight: normal;
+}
+.header .sub {
+    font-size: 12px;
+    color: #A89680;
+    margin-top: 2px;
+}
+.poetry-box {
+    background: rgba(212,197,178,0.15);
+    border-left: 3px solid #B8956A;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 14px;
+    text-align: center;
+}
+.poetry-box .poem { color: #5C3D2E; letter-spacing: 1px; }
+.poetry-box .poet { color: #A89680; font-size: 12px; margin-top: 4px; }
+.section { margin: 12px 0; }
+.section h3 {
+    font-size: 15px;
+    color: #6B4C3B;
+    margin-bottom: 6px;
+    font-weight: normal;
+    padding-left: 8px;
+    border-left: 2px solid #B8956A;
+}
+.section p { font-size: 13px; text-indent: 2em; }
+.tag {
+    display: inline-block;
+    background: #7BA35B;
+    color: #fff;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin: 2px;
+}
+.ai-badge {
+    color: #C4B5A5;
+    font-size: 10px;
+}
+.footer {
+    text-align: center;
+    color: #C4B5A5;
+    font-size: 11px;
+    margin-top: 18px;
+    padding-top: 10px;
+    border-top: 1px dashed #D4C5B2;
+}
+</style>
+</head>
+<body>
+<div class="header">
+    <h1><span id="flowerTitle">花卉</span></h1>
+    <div class="sub" id="flowerSub">花语诗韵</div>
+</div>
+
+<div class="section">
+    <h3>花语</h3>
+    <p id="flowerLang">加载中...</p>
+</div>
+
+<div id="poetryContainer"></div>
+
+<div class="section">
+    <h3>典故传说</h3>
+    <p id="flowerLegend">加载中...</p>
+</div>
+
+<div id="tagsContainer" class="section">
+    <h3>文化标签</h3>
+    <div id="tagsList"></div>
+</div>
+
+<div class="footer">识花见语 · AI识花 · 传统文化 · 诗意生活</div>
+
+<script>
+var FLOWER_DATA = __DATA_PLACEHOLDER__;
+/* AI_DATA_PLACEHOLDER */
+var INJECTED_FLOWER_NAME = "__FLOWER_NAME__";
+var INJECTED_HAS_AI = __HAS_AI__;
+
+function parseAiPoetry(raw) {
+    if (!raw) return { poetry: '', poet: '', isAi: false };
+    var text = raw.trim();
+    var isAi = false;
+
+    if (text.indexOf('(NO_CLASSICAL)') !== -1) {
+        isAi = true;
+        text = text.replace(/\(NO_CLASSICAL\)/g, '').trim();
+    }
+    if (text.indexOf('(AI创作)') !== -1) {
+        isAi = true;
+        text = text.replace(/\(AI创作\)/g, '').trim();
+    }
+
+    var lines = text.split('\n');
+    var poetryLines = [];
+    var poet = '';
+    for (var i = 0; i < lines.length; i++) {
+        var line = lines[i].trim();
+        if (line.indexOf('——') === 0) {
+            poet = line.replace(/^——\s*/, '');
+        } else if (line) {
+            poetryLines.push(line);
+        }
+    }
+
+    return {
+        poetry: poetryLines.join('\n'),
+        poet: poet || (isAi ? 'AI创作' : ''),
+        isAi: isAi
+    };
+}
+
+function doRender() {
+    try {
+        var flowerName = INJECTED_FLOWER_NAME || '';
+        var localData = FLOWER_DATA[flowerName];
+        var aiData = (typeof AI_DATA !== 'undefined') ? AI_DATA : {};
+
+        var data = {},
+            aiLegend = false,
+            aiPoetry = false;
+
+        if (localData) {
+            data = Object.assign({}, localData);
+            if (aiData.language) data.language = aiData.language;
+            if (aiData.story) { data.legend = aiData.story; aiLegend = true; }
+            if (aiData.poetry) {
+                var aiParsed = parseAiPoetry(aiData.poetry);
+                data.poetry = aiParsed.poetry;
+                if (aiParsed.poet) data.poet = aiParsed.poet;
+                aiPoetry = aiParsed.isAi;
+            }
+            if (aiData.tags) data.tags = aiData.tags.split(/[,，]/);
+        } else {
+            var parsed = parseAiPoetry(aiData.poetry);
+            data = {
+                name: flowerName || '花卉',
+                language: aiData.language || '',
+                poetry: parsed.poetry,
+                poet: parsed.poet,
+                legend: aiData.story || '',
+                tags: aiData.tags ? aiData.tags.split(/[,，]/) : []
+            };
+            aiPoetry = parsed.isAi;
+            aiLegend = true;
+        }
+
+        // 花语兜底：空时从典故提取首句
+        if (!data.language && data.legend) {
+            var dot = data.legend.indexOf('。');
+            data.language = dot > 0 ? data.legend.substring(0, dot) : data.legend.substring(0, 30);
+        }
+        if (!data.language) data.language = flowerName + '的花语含义隽永，深受人们喜爱。';
+
+        document.getElementById('flowerTitle').textContent = data.name;
+        document.getElementById('flowerSub').textContent = data.subtitle || '花语诗韵';
+        document.getElementById('flowerLang').textContent = data.language;
+
+        var poetryHtml = '';
+        if (data.poetry) {
+            poetryHtml += '<div class="poetry-box"><div class="poem">' +
+                data.poetry.replace(/\n/g, '<br>') + '</div>';
+            if (data.poet) {
+                poetryHtml += '<div class="poet">—— ' + data.poet + '</div>';
+            }
+            if (aiPoetry) {
+                poetryHtml += '<div class="ai-badge">AI创作</div>';
+            }
+            poetryHtml += '</div>';
+        }
+        document.getElementById('poetryContainer').innerHTML = poetryHtml;
+
+        var legendHtml = data.legend || (flowerName + '自古以来就深受人们喜爱。');
+        if (aiLegend) {
+            legendHtml += '<br><span class="ai-badge">—— AI生成</span>';
+        }
+        document.getElementById('flowerLegend').innerHTML = legendHtml;
+
+        var tagsHtml = '';
+        if (data.tags && data.tags.length) {
+            for (var i = 0; i < data.tags.length; i++) {
+                var t = (typeof data.tags[i] === 'string') ? data.tags[i].trim() : data.tags[i];
+                if (t) tagsHtml += '<span class="tag">' + t + '</span> ';
+            }
+        }
+        document.getElementById('tagsList').innerHTML = tagsHtml;
+    } catch(e) {
+        document.getElementById('flowerLang').textContent = '内容加载异常，请重试';
+        document.getElementById('flowerLegend').innerHTML = '数据解析失败，请返回重试';
+    }
+}
+
+doRender();
+setTimeout(function() {
+    if (window.Android) {
+        Android.setHeight(document.body.scrollHeight);
+    }
+}, 150);
+</script>
+</body>
+</html>

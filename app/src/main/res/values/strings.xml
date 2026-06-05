@@ -1,0 +1,90 @@
+<resources>
+    <string name="app_name">识花见语</string>
+
+    <!-- 启动页 -->
+    <string name="splash_title">识花见语</string>
+    <string name="splash_subtitle">一花一世界 · 一诗一千年</string>
+    <string name="splash_guide">轻触花瓣 · 开始识花</string>
+    <string name="splash_cd">轻触进入识花见语</string>
+
+    <!-- 相机主页 -->
+    <string name="main_title">识花见语</string>
+    <string name="main_hint">对准一朵花…</string>
+    <string name="main_capture_cd">拍摄</string>
+    <string name="main_gallery_cd">从相册选择</string>
+    <string name="main_menu_cd">菜单</string>
+    <string name="menu_garden">收藏花园</string>
+    <string name="menu_encyc">花语百科</string>
+    <string name="menu_profile">个人中心</string>
+
+    <!-- 识花结果 -->
+    <string name="result_title">识花结果</string>
+    <string name="result_recognizing">识别中…</string>
+    <string name="result_loading">加载中…</string>
+    <string name="result_confidence_hint">无法确定，帮我看得更准一点？\n请让花朵占画面更大些、转到正面角度</string>
+    <string name="result_expand_more">展开更多 ▼</string>
+
+    <string name="result_favorite_cd">收藏</string>
+
+    <!-- 板块标题 -->
+    <string name="section_encyclopedia">花卉百科</string>
+    <string name="section_care_guide">AI养护指南</string>
+    <string name="section_poetry">诗词典故</string>
+    <string name="section_draw_flower">绘一朵花</string>
+    <string name="section_tts_radio">花语电台</string>
+    <string name="section_video">花开一瞬</string>
+    <string name="section_culture">文化典故</string>
+    <string name="section_care">养护指南</string>
+    <string name="section_ai_care">AI养护助手</string>
+
+    <!-- AI 生成状态 -->
+    <string name="ai_generating_encyc">AI正在生成百科内容…</string>
+    <string name="ai_generating_culture">AI正在生成文化典故…</string>
+    <string name="ai_generating_care">AI正在生成养护建议…</string>
+    <string name="ai_generated_by">由 DeepSeek AI 生成</string>
+
+    <!-- 花语电台 -->
+    <string name="tts_play_cd">播放花语</string>
+    <string name="tts_ready">点击播放花语故事</string>
+
+    <!-- 花卉详情 -->
+    <string name="detail_title">花卉详情</string>
+
+    <!-- 花语百科 -->
+    <string name="encyc_title">花语百科</string>
+    <string name="encyc_search_hint">搜索花名…</string>
+
+    <!-- 收藏花园 -->
+    <string name="favorite_title">我的花园</string>
+    <string name="favorite_count_format">%d朵花</string>
+    <string name="favorite_empty_title">花园里还没有花</string>
+    <string name="favorite_empty_sub">去识花吧，收藏你的第一朵</string>
+
+    <!-- 识花历史 -->
+    <string name="history_title">识花历史</string>
+    <string name="history_empty_title">还没有识花记录</string>
+    <string name="history_empty_sub">快去拍一朵花吧</string>
+
+    <!-- 个人中心 -->
+    <string name="profile_title">个人中心</string>
+    <string name="profile_nickname_default">花语探索者</string>
+    <string name="profile_signature_format">已与 %d 种花相遇</string>
+    <string name="profile_stat_favorites">收藏花卉</string>
+    <string name="profile_stat_recognitions">识花次数</string>
+    <string name="profile_stat_days">打卡天数</string>
+    <string name="profile_item_garden">我的收藏花园</string>
+    <string name="profile_item_history">识花历史记录</string>
+    <string name="profile_item_calendar">赏花打卡日历</string>
+    <string name="profile_item_reminder">养护提醒列表</string>
+    <string name="profile_item_bgm">背景音乐</string>
+
+    <string name="profile_item_clear_cache">清理缓存</string>
+    <string name="profile_item_about">关于识花见语</string>
+    <string name="profile_care_empty">暂无待养护花卉</string>
+
+    <!-- 通用 -->
+    <string name="btn_back_cd">返回</string>
+    <string name="chip_bilibili">B站</string>
+    <string name="chip_baidu">百度</string>
+    <string name="chip_douyin">抖音</string>
+</resources>

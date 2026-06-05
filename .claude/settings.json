@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./gradlew --stop)",
+      "Bash(./gradlew assembleDebug)",
+      "Bash(node -e ' *)"
+    ]
+  }
+}
